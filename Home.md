@@ -1,28 +1,54 @@
-{{Картка_алгоритм
-|клас=[[Алгоритм сортування]]
-|зображення=[[Файл:Sorting shellsort anim.gif|Step-by-step visualisation of Shellsort]]<br /><small>Демонстрація сортування Шелла з інтервалами 23, 10, 4, 1.</small>
-|дані=[[Масив (структура даних)|масив]]
-|час=<math>\Omega ( n log^2 n)</math>
-|пропуски=О(''n''), O(''1'')
-|оптимальний=Переважно ні
-}}
-[[Файл:Shell sorting algorithm color bars.svg|thumb|Сортування Шелла колір алгоритм бари]]
-'''Сортува́ння Ше́лла'''&nbsp;— це алгоритм сортування, що є узагальненням [[сортування включенням]].
+# Shell Sort
+1. Description
+2. Complexity
+3. Implementation in Java
+4. Shell Sort Algorithm Example
+***
+## Description
+Shellsort, also known as Shell sort or Shell's method, is an in-place comparison sort. It can be seen as either a generalization of sorting by exchange (bubble sort) or sorting by insertion (insertion sort). Shell sort is based on the Insertion sorting algorithm, and it belongs to the group of very efficient algorithms. In general, the algorithm breaks an original set into smaller subsets and then each of those is sorted using Insertion sort.
 
-Алгоритм базується на двох тезах:
-* Сортування включенням ефективне для майже впорядкованих масивів.
-* Сортування включенням неефективне, тому що переміщує елемент тільки на одну позицію за раз.
+But, how it makes the subsets is not straightforward. It doesn’t choose neighboring elements to form a subset as we might expect. Rather, shell sort uses the so-called interval or gap for subset creation. For example, if we have the gap I, it means that one subset will contain the elements that are I positions apart.
 
-Тому сортування Шелла виконує декілька впорядкувань включенням, кожен раз порівнюючи і переставляючи елементи, що розташовані на різній відстані один від одного.
+Firstly, the algorithm sorts the elements that are far away from each other. Then, the gap becomes smaller and closer elements are compared. This way, some elements that aren’t in a correct position can be positioned faster than if we made the subsets out of the neighboring elements.
 
-Сортування Шелла не є [[стабільне сортування|стабільним]].
+![изображение](https://upload.wikimedia.org/wikipedia/commons/d/d8/Sorting_shellsort_anim.gif)
 
-== Історія ==
-Сортування Шелла названо на честь автора&nbsp;— [[Шелл Дональд Л.|Дональда Шелла]], який опублікував цей алгоритм у 1959<ref>{{cite journal |last=Shell |first=D.L. |title=A high-speed sorting procedure |journal=[[Communications of the ACM]] |volume=2 |issue=7 |year=1959 |pages=30–32 |doi=10.1145/368370.368387}}</ref> році. В деяких пізніших друкованих виданнях алгоритм називають ''сортуванням Шелла-Мацнера'', за ім'ям Нортона Мацнера. Але сам Мацнер стверджував: «Мені не довелось нічого робити з цим алгоритмом, і моє ім'я не має пов'язуватись з ним».<ref>{{cite web|title=Shell sort|publisher=[[National Institute of Standards and Technology]]|url=http://www.nist.gov/dads/HTML/shellsort.html|accessdate=2007-07-17|archiveurl=https://www.webcitation.org/6HefuMjWR?url=http://xlinux.nist.gov/dads//HTML/shellsort.html|archivedate=2013-06-26|deadurl=no}}</ref>
 
-== Ідея алгоритму ==
-На початку обираються m-елементів: <math>d_1,d_2,\dots,d_m</math>, причому, <math>d_1 > d_2 > \dots > d_m = 1</math>.
 
-Потім виконується m впорядкувань методом включення, спочатку для елементів, що стоять через <math>\;d_1</math>, потім для елементів через <math>\;d_2</math> і&nbsp;т.&nbsp;д. до <math>\;d_m=1</math>.
+***
+## Complexity
+Generally, the Shell sort algorithm is very efficient with medium-sized lists. The complexity is difficult to determine since it depends a lot on the gap sequence, but the time complexity varies between O(N) and O(N^2).
 
-Ефективність досягається тим, що кожне наступне впорядкування вимагає меншої кількості перестановок, оскільки деякі елементи вже стали на свої місця.
+The worst-case space complexity is O(N) with O(1) auxiliary space.
+
+***
+## Implementation in Java
+Let’s now take a look at the implementation. We’ll use Shell’s original sequence for interval increments:
+> N/2, N/4, …, 1 (continuously dividing by 2)
+
+The implementation:
+
+`
+public void sort(int arrayToSort[]) {
+    int n = arrayToSort.length;
+
+    for (int gap = n / 2; gap > 0; gap /= 2) {
+        for (int i = gap; i < n; i++) {
+            int key = arrayToSort[i];
+            int j = i;
+            while (j >= gap && arrayToSort[j - gap] > key) {
+                arrayToSort[j] = arrayToSort[j - gap];
+                j -= gap;
+            }
+            arrayToSort[j] = key;
+        }
+    }
+}`
+
+We first created a gap sequence with a for loop and then did the insertion sort for each gap size.
+
+***
+## Shell Sort Algorithm Example
+An example of the Shell Sorting algorithm can be seen in the video:
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/1yDcmjLTWOg/0.jpg)](http://www.youtube.com/watch?v=1yDcmjLTWOg "Video Title")
