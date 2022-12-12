@@ -1,8 +1,8 @@
 # Shell Sort
-1. Description
-2. Complexity
-3. Implementation in Java
-4. Shell Sort Algorithm Example
+1. [Description](#Description)
+2. [Complexity](#Complexity)
+3. [Implementation in Java](#Implementation-in-Java)
+4. [Shell Sort Algorithm Example](#Shell-Sort-Algorithm-Example)
 ***
 ## Description
 Shellsort, also known as Shell sort or Shell's method, is an in-place comparison sort. It can be seen as either a generalization of sorting by exchange (bubble sort) or sorting by insertion (insertion sort). Shell sort is based on the Insertion sorting algorithm, and it belongs to the group of very efficient algorithms. In general, the algorithm breaks an original set into smaller subsets and then each of those is sorted using Insertion sort.
@@ -11,7 +11,7 @@ But, how it makes the subsets is not straightforward. It doesn’t choose neighb
 
 Firstly, the algorithm sorts the elements that are far away from each other. Then, the gap becomes smaller and closer elements are compared. This way, some elements that aren’t in a correct position can be positioned faster than if we made the subsets out of the neighboring elements.
 
-![изображение](https://upload.wikimedia.org/wikipedia/commons/d/d8/Sorting_shellsort_anim.gif)
+![picture](https://upload.wikimedia.org/wikipedia/commons/d/d8/Sorting_shellsort_anim.gif)
 
 
 
@@ -28,10 +28,9 @@ Let’s now take a look at the implementation. We’ll use Shell’s original se
 
 The implementation:
 
-`
 public void sort(int arrayToSort[]) {
-    int n = arrayToSort.length;
 
+    int n = arrayToSort.length;
     for (int gap = n / 2; gap > 0; gap /= 2) {
         for (int i = gap; i < n; i++) {
             int key = arrayToSort[i];
@@ -43,7 +42,7 @@ public void sort(int arrayToSort[]) {
             arrayToSort[j] = key;
         }
     }
-}`
+}
 
 We first created a gap sequence with a for loop and then did the insertion sort for each gap size.
 
