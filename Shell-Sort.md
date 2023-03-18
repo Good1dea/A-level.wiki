@@ -1,4 +1,4 @@
-# Shell Sort
+
 1. [Description](#Description)
 2. [Complexity](#Complexity)
 3. [Implementation in Java](#Implementation-in-Java)
