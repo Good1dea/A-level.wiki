@@ -1,5 +1,3 @@
-# Endpoints
-
 ***
 ## 1. Create a car
 + ***Type request:*** POST
